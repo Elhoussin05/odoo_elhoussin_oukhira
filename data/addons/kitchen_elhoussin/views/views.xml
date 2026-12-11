@@ -9,6 +9,9 @@
         <list>
           <field name="name"/>
           <field name="description"/>
+          <field name="price"/>
+          <field name="preparation_time"/>
+          <field name="available"/>
         </list>
       </field>
     </record>

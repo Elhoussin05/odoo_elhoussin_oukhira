@@ -6,6 +6,24 @@ class Dish (models.Model):
 
     name = fields.Char(string="Nombre")
     description = fields.Text(string="Descripción")
+
+    price = fields.float(
+        string="Precio",
+        required= True,
+        help = "Introduce el precio del plato"
+    )
+
+    preparation_time = fields.Integer(
+        string="Tiempo de Preparación",
+        help = "Introduce el tiempo de preparación en min"
+        
+    )
+
+    available = fields.Boolean(
+        string = "Disponible",
+        default= True ,
+        help = "Marca si esta disponible"
+    )
 #
 #     @api.depends('value')
 #     def _value_pc(self):

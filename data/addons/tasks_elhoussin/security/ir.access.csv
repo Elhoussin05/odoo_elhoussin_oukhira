@@ -1,2 +1,4 @@
 id,name,model_id,group_id/id,operation,domain
 access_task_user,tasks_elhoussin.task user,tasks_elhoussin.task,base.group_user,crud,
+access_sprint_user,tasks_elhoussin.sprint user,tasks_elhoussin.sprint,base.group_user,crud,
+access_tecnology_user,tasks_elhoussin.tecnology user,tasks_elhoussin.tecnology,base.group_user,crud,
