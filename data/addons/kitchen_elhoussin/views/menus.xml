@@ -1,0 +1,27 @@
+<odoo>
+  <data>
+   
+    <!-- Top menu item -->
+
+    <menuitem name="Cocina" id="kitchen_elhoussin.menu_root"/>
+
+    <!-- menu categories -->
+
+    <menuitem name="Carta" id="kitchen_elhoussin.menu_1" parent="kitchen_elhoussin.menu_root"/>
+    
+    <!-- actions -->
+
+    <menuitem name="Platos" id="kitchen_elhoussin.menu_1_list" parent="kitchen_elhoussin.menu_1"
+              action="dish_action"/>
+
+    <menuitem name="Categorías" id="kitchen_elhoussin.menu_2_list" parent="kitchen_elhoussin.menu_1"
+              action="category_action"/>
+    
+    <menuitem name="Menús" id="kitchen_elhoussin.menu_3_list" parent="kitchen_elhoussin.menu_1"
+              action="menu_action"/>
+    
+    <menuitem name="Ingredientes" id="kitchen_elhoussin.menu_4_list" parent="kitchen_elhoussin.menu_1"
+              action="ingredient_action"/>
+    
+  </data>
+</odoo>

@@ -1,4 +1,6 @@
 from odoo import models, fields, api
+from datetime import timedelta
+
 
 
 class Task(models.Model):
@@ -46,49 +48,29 @@ class Task(models.Model):
         string="Tecnologías",
         help="Tecnologías que se usan en esta tarea"
     )
-
-
-class Sprint(models.Model):
-    _name = 'tasks_elhoussin.sprint'
-    _description = 'Sprints del proyecto'
-
-    name = fields.Char(string="Nombre")
-    description = fields.Text(string="Descripción")
-
-    start_date = fields.Date(
-        string = "Fecha de Inicio",
-        required= True,
-        help = "Introduce aqui la fecha de inicio del sprint"
+    # En la clase Task de models.py
+    code = fields.Char(
+        string="Código",
+        compute="_compute_code",
+        help="Código generado automáticamente a partir del sprint"
     )
+    #************* Campos Computados**************#
+    #def _compute_code(self):
+    #    print("-----------------SELF : ",self,flush=True)
+     #   for task in self:
+    #        if not task.sprint_id:
+     #           task.code = "TSK_" + str(task.id)
+    #        else:
+     #           task.code = task.sprint_id.name.upper() + "_" + str(task.id)
 
-    end_date = fields.Date(
-        string = "Fecha de fin",
-        help = "Introduce aqui la fecha de finalización del sprint"
-    )
+    @api.depends('sprint_id.name')
+    def _compute_code(self):
+        for task in self:
+            if not task._origin.id:
+                task.code = False
+            elif not task.sprint_id:
+                task.code = "TSK_" + str(task._origin.id)
+            else:
+                task.code = task.sprint_id.name.upper() + "_" + str(task._origin.id)
 
-    task_ids = fields.One2many(
-        'tasks_elhoussin.task',
-        'sprint_id',
-        string="Tareas del sprint"
-    )
 
-
-class Tecnology(models.Model):
-    _name = 'tasks_elhoussin.tecnology'
-    _description = 'Tecnologias del proyecto'
-
-    name = fields.Char(string="Nombre")
-    description = fields.Text(string="Descripción")
-
-    imagen = fields.Image(
-        string="Logo",
-        max_width=256,
-        max_height=256,
-        help="Logo de la tecnología"
-    )
-
-    task_ids = fields.Many2many(
-        'tasks_elhoussin.task',
-        string="Tareas",
-        help="Tareas en las que se usa esta tecnología"
-    )

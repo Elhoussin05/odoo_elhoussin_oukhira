@@ -1,0 +1,25 @@
+<odoo>
+  <data>
+    
+    <!-- Top menu item -->
+
+    <menuitem name="Tareas Elhoussin" id="tasks_elhoussin.menu_root" sequence="-1"/>
+
+    <!-- menu categories -->
+
+    <menuitem name="Gestion" id="tasks_elhoussin.menu_1" parent="tasks_elhoussin.menu_root"/>
+   
+    <!-- actions -->
+
+    <menuitem name="Tareas" id="tasks_elhoussin.menu_1_list" parent="tasks_elhoussin.menu_1"
+              action="tasks_elhoussin.action_window"/>
+
+    <menuitem name="Sprints" id="tasks_elhoussin.menu_2_list" parent="tasks_elhoussin.menu_1"
+              action="tasks_elhoussin.action_sprint"/>
+    
+    <menuitem name="Tecnologias" id="tasks_elhoussin.menu_3_list" parent="tasks_elhoussin.menu_1"
+              action="tasks_elhoussin.action_tecnologies"/>
+
+
+  </data>
+</odoo>

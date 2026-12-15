@@ -23,8 +23,10 @@ Est es el tutorial para apreneder odoo
     # always loaded
     'data': [
         'security/ir.access.csv',
-        'views/views.xml',
-        #'views/templates.xml',
+        'views/task_views.xml',
+        'views/sprint_views.xml',
+        'views/tecnology_views.xml',
+        'views/menus.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
