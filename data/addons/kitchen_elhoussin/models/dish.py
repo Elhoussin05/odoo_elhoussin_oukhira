@@ -41,7 +41,7 @@ class Dish (models.Model):
     )
 
     discount = fields.Float(
-        string = "Descuento",
+        string = "Descuento (%)",
         help = "Pon el descuento que se aplicara",
     )
 

@@ -44,3 +44,19 @@ class Menu (models.Model):
         string="Platos",
         help="Los platos que tienen este menu"
     )
+
+    total_price = fields.Float(
+        string = "Precio final Menu",
+        compute="_compute_menu_final_price",
+        store=True,
+        help="El precio final del menu"
+    )
+
+    #***********Campos Computados**************#
+
+    @api.depends('dish_ids.final_price')
+    def _compute_menu_final_price(self):
+        for menu in self:
+            prices = menu.dish_ids.mapped('final_price')
+            menu.total_price = sum(prices)
+

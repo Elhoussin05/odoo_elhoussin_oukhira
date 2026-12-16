@@ -75,7 +75,7 @@
 
  setval 
 --------
-     23
+     36
 (1 row)
 
  setval 
@@ -190,7 +190,7 @@
 
  setval 
 --------
-     38
+     39
 (1 row)
 
  setval 
@@ -205,12 +205,12 @@
 
  setval 
 --------
-     27
+     42
 (1 row)
 
  setval 
 --------
-     20
+     32
 (1 row)
 
  setval 
@@ -270,12 +270,12 @@
 
  setval 
 --------
-  11168
+  11927
 (1 row)
 
  setval 
 --------
-   2009
+   2014
 (1 row)
 
  setval 
@@ -285,7 +285,7 @@
 
  setval 
 --------
-    605
+    689
 (1 row)
 
  setval 
@@ -360,7 +360,7 @@
 
  setval 
 --------
-      5
+      7
 (1 row)
 
  setval 
@@ -380,7 +380,7 @@
 
  setval 
 --------
-     42
+     54
 (1 row)
 
  setval 
@@ -390,7 +390,7 @@
 
  setval 
 --------
-     65
+    101
 (1 row)
 
  setval 
@@ -400,7 +400,7 @@
 
  setval 
 --------
-     40
+     52
 (1 row)
 
  setval 
@@ -465,7 +465,7 @@
 
  setval 
 --------
-     10
+     12
 (1 row)
 
  setval 
@@ -555,12 +555,12 @@
 
  setval 
 --------
-      1
+      2
 (1 row)
 
  setval 
 --------
-      3
+      5
 (1 row)
 
  setval 

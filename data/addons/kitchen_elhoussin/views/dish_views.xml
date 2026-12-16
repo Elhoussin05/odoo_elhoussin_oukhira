@@ -2,21 +2,23 @@
   <data>
     <!-- explicit list view definition -->
 
-    <record model="ir.ui.view" id="kitchen_elhoussin.list">
-      <field name="name">kitchen_elhoussin list</field>
+    <record model="ir.ui.view" id="kitchen_elhoussin.dish_list">
+      <field name="name">dish list</field>
       <field name="model">kitchen_elhoussin.dish</field>
       <field name="arch" type="xml">
         <list>
           <field name="code"/>
           <field name="name"/>
           <field name="price"/>
+          <field name="price_with_vat"/>
+          <field name="final_price"/>
           <field name="available"/>
         </list>
       </field>
     </record>
 
-    <record model="ir.ui.view" id="kitchen_elhoussin.form">
-      <field name="name">kitchen_elhoussin form</field>
+    <record model="ir.ui.view" id="kitchen_elhoussin.dish_form">
+      <field name="name">dish form</field>
       <field name="model">kitchen_elhoussin.dish</field>
       <field name="arch" type="xml">
         <form>
@@ -30,6 +32,7 @@
               <field name="available"/>
               <field name="price_with_vat"/>
               <field name="discount"/>
+              <field name="final_price"/>
               <field name="category_id"/>
               <field name="menu_ids" widget="many2many_tags"/>
               <field name="ingredient_ids" widget="many2many_tags"/>
