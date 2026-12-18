@@ -1,4 +1,9 @@
+import logging
+from odoo.exceptions import ValidationError
 from odoo import models, fields, api
+
+
+_logger = logging.getLogger(__name__)
 #Plato
 class Dish (models.Model):
     _name = 'kitchen_elhoussin.dish'
@@ -6,6 +11,11 @@ class Dish (models.Model):
 
     name = fields.Char(string="Nombre")
     description = fields.Text(string="Descripción")
+
+    #Unico
+    _name_unique = models.Constraint(
+        'UNIQUE(name)',
+        "Ya existe un plato con ese nombre.")
 
     #Codigo de plato segun la categoria
     code = fields.Char(
@@ -98,5 +108,30 @@ class Dish (models.Model):
                 dish.final_price = dish.price_with_vat
             else:
                 dish.final_price = dish.price_with_vat * (1 - dish.discount / 100.0)
+
+    #***************Validacónes***************#
+    @api.constrains('price')
+    def _check_price(self):
+        for dish in self:
+            if not dish.price > 0:
+                raise ValidationError(
+                    "El precio del plato debe ser mayor que 0.")
+
+    @api.constrains('preparation_time')
+    def _check_preparation_time(self):
+        for dish in self:
+            if dish.preparation_time and not 1 <= dish.preparation_time <= 240 or dish.preparation_time == 0:
+                raise ValidationError(
+                    "El tiempo de preparacion tiene que ser entre 1 y 240 min.")
+
+    @api.constrains('discount')
+    def _check_discount(self):
+        for dish in self:
+            if dish.discount and not 0 <= dish.discount <= 100:
+                raise ValidationError(
+                    "El descuento tiene que ser entre 0 y 100.")
+
+
+    
 
 
